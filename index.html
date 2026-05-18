@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woolsey Fab & Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --steel: #1a1f2e;
+  --steel-mid: #232940;
+  --steel-light: #2c3347;
+  --steel-lighter: #3d4560;
+  --copper: #c07a3a;
+  --copper-light: #e09550;
+  --cream: #f2ede4;
+  --cream-dark: #ddd7cc;
+  --text-muted: #8a93a6;
+  --card-bg: #1e2438;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--steel); color: var(--cream); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(26,31,46,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(192,122,58,0.18);
+}
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: 0.12em; color: var(--copper-light); text-decoration: none; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-dark); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--copper-light); }
+
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 9rem 4rem 5rem; position: relative; overflow: hidden; }
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 72% 50%, rgba(192,122,58,0.07) 0%, transparent 55%),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.013) 60px, rgba(255,255,255,0.013) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.013) 60px, rgba(255,255,255,0.013) 61px);
+  pointer-events: none;
+}
+.hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.2rem; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem, 10vw, 9.5rem); line-height: 0.88; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 1.8rem; }
+.hero-title span { color: var(--copper-light); display: block; }
+.hero-sub { font-size: 1.1rem; font-weight: 300; color: var(--text-muted); max-width: 500px; margin-bottom: 3rem; line-height: 1.85; }
+.hero-cta { display: inline-block; background: var(--copper); color: var(--steel); font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; padding: 1rem 2.8rem; transition: background 0.2s, transform 0.15s; }
+.hero-cta:hover { background: var(--copper-light); transform: translateY(-2px); }
+.hero-watermark { position: absolute; right: -1rem; bottom: 2rem; font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 14vw, 14rem); letter-spacing: 0.05em; color: rgba(255,255,255,0.025); pointer-events: none; user-select: none; white-space: nowrap; }
+
+section { padding: 6rem 4rem; }
+.section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.6rem; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.06em; color: var(--cream); line-height: 1; margin-bottom: 0.8rem; }
+.divider { width: 56px; height: 2px; background: var(--copper); margin-bottom: 3rem; }
+
+#services { background: var(--steel-mid); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; background: rgba(192,122,58,0.12); }
+.service-card { background: var(--card-bg); padding: 2.2rem 1.8rem; transition: background 0.2s; }
+.service-card:hover { background: var(--steel-light); }
+.service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+.service-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper-light); margin-bottom: 0.6rem; }
+.service-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+.service-price { display: block; margin-top: 1.1rem; padding-top: 0.8rem; border-top: 1px solid rgba(192,122,58,0.2); font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); }
+
+#portfolio { background: var(--steel); }
+.portfolio-intro { font-size: 0.95rem; color: var(--text-muted); max-width: 540px; margin-bottom: 3rem; line-height: 1.85; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(192,122,58,0.1); }
+.portfolio-item { background: var(--card-bg); padding: 2.2rem 1.8rem; position: relative; overflow: hidden; transition: background 0.2s; }
+.portfolio-item:hover { background: var(--steel-light); }
+.portfolio-item.featured { grid-column: span 2; }
+.portfolio-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--copper); transition: width 0.3s ease; }
+.portfolio-item:hover::after { width: 100%; }
+.portfolio-tag { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper); background: rgba(192,122,58,0.1); padding: 0.28rem 0.7rem; margin-bottom: 0.9rem; }
+.portfolio-item h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.6rem; }
+.portfolio-item p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.75; }
+.portfolio-detail { margin-top: 0.9rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(192,122,58,0.5); text-transform: uppercase; }
+
+#about { background: var(--steel-mid); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.about-text p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.88; }
+.about-text p strong { color: var(--cream); font-weight: 500; }
+.credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+.credential { border-left: 2px solid var(--copper); padding-left: 1rem; }
+.credential .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--copper-light); line-height: 1; }
+.credential .lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem; }
+.about-skills { padding-top: 1rem; }
+.skill-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+.skill-name { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-dark); min-width: 160px; }
+.skill-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.08); margin: 0 1rem; position: relative; overflow: hidden; }
+.skill-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--copper); }
+.skill-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; color: var(--copper); letter-spacing: 0.05em; min-width: 56px; text-align: right; }
+
+#contact { background: var(--steel); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; margin-top: 1rem; }
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-block { background: var(--card-bg); border: 1px solid rgba(192,122,58,0.2); padding: 1.6rem 1.8rem; }
+.contact-block-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.4rem; }
+.contact-block-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.08em; color: var(--cream); text-decoration: none; display: block; transition: color 0.2s; }
+.contact-block-value:hover { color: var(--copper-light); }
+.contact-block-value.email { font-family: 'Barlow', sans-serif; font-size: 1rem; font-weight: 400; letter-spacing: 0.02em; }
+.contact-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+.contact-form-wrap { background: var(--card-bg); border: 1px solid rgba(192,122,58,0.15); padding: 2.5rem 2.2rem; }
+.form-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); margin-bottom: 1.6rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(192,122,58,0.2);
+  color: var(--cream); font-family: 'Barlow', sans-serif; font-size: 0.9rem; font-weight: 300;
+  padding: 0.7rem 1rem; outline: none; transition: border-color 0.2s; appearance: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--copper); background: rgba(192,122,58,0.05); }
+.form-group select option { background: var(--steel-mid); color: var(--cream); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit { width: 100%; background: var(--copper); color: var(--steel); font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border: none; padding: 1rem; cursor: pointer; transition: background 0.2s, transform 0.15s; margin-top: 0.5rem; }
+.form-submit:hover { background: var(--copper-light); transform: translateY(-1px); }
+.form-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.8rem; text-align: center; }
+.form-success { display: none; text-align: center; padding: 2rem 1rem; }
+.form-success .success-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+.form-success p { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: var(--copper-light); text-transform: uppercase; }
+.form-success .success-sub { font-family: 'Barlow', sans-serif; font-size: 0.88rem; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin-top: 0.8rem; line-height: 1.7; }
+
+footer { background: #10131e; padding: 1.5rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(192,122,58,0.08); }
+footer p { font-size: 0.72rem; color: rgba(138,147,166,0.45); letter-spacing: 0.05em; }
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.12em; color: rgba(192,122,58,0.35); }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-watermark { display: none; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-item.featured { grid-column: span 1; }
+  #about { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Woolsey Fab & Design</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Spokane, WA &mdash; Custom Fabrication & Engineering</p>
+  <h1 class="hero-title">
+    Woolsey<br>
+    <span>Fab &</span>
+    Design
+  </h1>
+  <p class="hero-sub">Precision machining, reverse engineering, 3D printing, and custom fabrication. If it's broken, discontinued, or doesn't exist yet — I can make it.</p>
+  <a href="#contact" class="hero-cta">Get a Free Quote &rarr;</a>
+  <div class="hero-watermark">WFD</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">Services</h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <h3>Reverse Engineering & Part Replication</h3>
+      <p>Broken or discontinued parts measured, modeled in Fusion 360, and reproduced. Plastic, metal, or composite — if it used to exist, I can make it again.</p>
+      <span class="service-price">Starting at $75 &bull; Quote by photo</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🖨️</span>
+      <h3>3D Printing Services</h3>
+      <p>Functional parts printed on a Creality K2 Plus. Your file or mine. Custom colors, materials, and quantities available. Fast turnaround on most jobs.</p>
+      <span class="service-price">Starting at $25 &bull; Priced by complexity</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📐</span>
+      <h3>Fusion 360 CAD Design</h3>
+      <p>Need something designed from scratch or a file to take to a shop? I model parts, fixtures, brackets, and assemblies professionally. Files delivered digitally.</p>
+      <span class="service-price">Starting at $50 &bull; Files included</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔩</span>
+      <h3>Custom Metal & Wood Fabrication</h3>
+      <p>Custom gates, doors, brackets, frames, and structures. Steel framing with wood infill, barn hardware, and one-of-a-kind builds for your home or property.</p>
+      <span class="service-price">Project-based &bull; Spokane area</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏕️</span>
+      <h3>RV & Camper Replacement Parts</h3>
+      <p>Discontinued RV parts are a specialty. End caps, housings, latches, trim pieces — reverse engineered and printed to fit your rig exactly like the original.</p>
+      <span class="service-price">Starting at $35 &bull; Send photos to quote</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚵</span>
+      <h3>MTB & Powersports Parts</h3>
+      <p>Custom chain guides, bash guards, brackets, and personalized parts for mountain bikes and powersports. Trail-tested and built to last. Monogramming available.</p>
+      <span class="service-price">Starting at $25 &bull; Custom branding available</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Recent Work</p>
+  <h2 class="section-title">Portfolio</h2>
+  <div class="divider"></div>
+  <p class="portfolio-intro">A sample of projects across reverse engineering, custom fabrication, and 3D printing. Every job is a custom build — no two are the same.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-item featured">
+      <span class="portfolio-tag">Reverse Engineering &bull; Hero Project</span>
+      <h3>RV Awning End Cap — Full Replacement</h3>
+      <p>Owner brought in a crumbling, discontinued plastic and foam composite end cap from their RV awning housing. Measured the broken original, modeled a replacement in Fusion 360, and printed a new part in matching grey. Installed and weather-tight — no OEM part number required. Just a photo.</p>
+      <p class="portfolio-detail">Fusion 360 &bull; Creality K2 Plus &bull; PLA &bull; Reverse engineered from broken original</p>
+    </div>
+    <div class="portfolio-item">
+      <span class="portfolio-tag">Custom Fabrication</span>
+      <h3>Barn-Style Sliding Gate</h3>
+      <p>Full sliding gate built for a covered carport breezeway. Steel tube frame with black finish, beetle-kill pine infill panels, and barn door roller hardware. Designed, fabricated, and installed locally.</p>
+      <p class="portfolio-detail">Steel &bull; Beetle-kill pine &bull; Barn hardware &bull; Local install</p>
+    </div>
+    <div class="portfolio-item">
+      <span class="portfolio-tag">Precision Parts</span>
+      <h3>Compound Gear Set</h3>
+      <p>Precision compound gear — large spur gear with integrated pinion and keyed bore hub. Modeled from scratch in Fusion 360 and printed with tight tolerances as a functional mechanical replacement.</p>
+      <p class="portfolio-detail">Fusion 360 &bull; PLA &bull; Functional gear pair</p>
+    </div>
+    <div class="portfolio-item">
+      <span class="portfolio-tag">MTB Parts</span>
+      <h3>Custom MTB Chain Guide Tab</h3>
+      <p>Designed and printed a custom chain retention tab for a mountain bike drivetrain. Monogrammed with owner's initials, single-fastener mount. Ridden hard in the mud and still holding strong.</p>
+      <p class="portfolio-detail">Fusion 360 &bull; Black PLA &bull; Trail tested</p>
+    </div>
+    <div class="portfolio-item">
+      <span class="portfolio-tag">CAD Design</span>
+      <h3>Organic Lattice Saddle</h3>
+      <p>Complex organic saddle shape modeled in Fusion 360 with honeycomb lattice structure for lightweight strength. Advanced surface modeling and topology-optimized infill — printed full-bed on the Ender.</p>
+      <p class="portfolio-detail">Fusion 360 &bull; Advanced surface modeling &bull; Lattice infill</p>
+    </div>
+    <div class="portfolio-item">
+      <span class="portfolio-tag">Custom Branding</span>
+      <h3>Personalized Monogram Tags</h3>
+      <p>Custom monogrammed parts and tags printed in multiple iterations across black and silver-grey PLA. Great for gear, tools, bikes, and equipment. Any initials or logo.</p>
+      <p class="portfolio-detail">Multiple filaments &bull; Custom text &bull; Any initials or logo</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <p class="section-label">The Maker</p>
+    <h2 class="section-title">About Jake</h2>
+    <div class="divider"></div>
+    <p>I'm <strong>Jake Woolsey</strong>, a full-time machinist based in the Spokane area with advanced skills across milling, turning on the lathe, CNC programming, and precision measurement. I've spent years working with metal and machinery at a professional level.</p>
+    <p>On the side, I combine that machining background with <strong>Fusion 360 CAD design</strong>, a <strong>Creality K2 Plus 3D printer</strong>, and hands-on carpentry and fabrication experience to tackle problems most shops won't touch — discontinued parts, one-off builds, custom modifications, and creative fabrication projects.</p>
+    <p>If you can describe it, I can probably build it. Send a photo, a sketch, or just a description and I'll tell you what I can do.</p>
+    <div class="credentials">
+      <div class="credential">
+        <div class="num">10+</div>
+        <div class="lbl">Years machining</div>
+      </div>
+      <div class="credential">
+        <div class="num">100%</div>
+        <div class="lbl">Custom work</div>
+      </div>
+      <div class="credential">
+        <div class="num">3D</div>
+        <div class="lbl">Print & CAD</div>
+      </div>
+      <div class="credential">
+        <div class="num">WA</div>
+        <div class="lbl">Spokane based</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-skills">
+    <p class="section-label" style="margin-bottom:1.5rem;">Core Skills</p>
+    <div class="skill-item">
+      <span class="skill-name">Fusion 360 CAD</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      <span class="skill-pct">Expert</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">CNC Milling</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      <span class="skill-pct">Expert</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Lathe / Turning</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      <span class="skill-pct">Advanced</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">3D Printing</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      <span class="skill-pct">Advanced</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Reverse Engineering</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      <span class="skill-pct">Advanced</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Metal Fabrication</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      <span class="skill-pct">Advanced</span>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Carpentry</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      <span class="skill-pct">Proficient</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Build Something</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-block">
+        <p class="contact-block-label">Phone / Text</p>
+        <a href="tel:4065522247" class="contact-block-value">(406) 552-2247</a>
+        <p class="contact-note">Call or text anytime — fastest response</p>
+      </div>
+      <div class="contact-block">
+        <p class="contact-block-label">Email</p>
+        <a href="mailto:jcwoolsey09@gmail.com" class="contact-block-value email">jcwoolsey09@gmail.com</a>
+        <p class="contact-note">Send photos of your project for a quick quote</p>
+      </div>
+      <div class="contact-block">
+        <p class="contact-block-label">Service Area</p>
+        <span class="contact-block-value" style="font-size:1.4rem; cursor:default;">Spokane, WA &amp; Surrounding</span>
+        <p class="contact-note">Shipping available on small parts nationwide</p>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <p class="form-title">Send a Project Request</p>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cemail">Email</label>
+            <input type="email" id="cemail" name="cemail" placeholder="you@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="(509) 555-0100">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service...</option>
+            <option>Reverse Engineering / Part Replication</option>
+            <option>3D Printing</option>
+            <option>Fusion 360 CAD Design</option>
+            <option>Custom Metal &amp; Wood Fabrication</option>
+            <option>RV / Camper Replacement Part</option>
+            <option>MTB / Powersports Part</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Describe Your Project</label>
+          <textarea id="message" name="message" placeholder="Tell me what you need — the more detail the better. Photos can be sent to jcwoolsey09@gmail.com or via text." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Request &rarr;</button>
+        <p class="form-note">Typically respond within 24 hours. Photos welcome via email or text.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <span class="success-icon">✓</span>
+        <p>Message Sent!</p>
+        <p class="success-sub">Thanks for reaching out. Jake will get back to you within 24 hours.<br>For faster response, call or text <strong style="color:var(--copper-light);">(406) 552-2247</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Woolsey Fab & Design</span>
+  <p>Spokane, WA &bull; (406) 552-2247 &bull; jcwoolsey09@gmail.com</p>
+  <p>&copy; 2026 Jake Woolsey. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const email = document.getElementById('cemail').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const message = document.getElementById('message').value;
+
+  const subject = encodeURIComponent('Project Request: ' + service);
+  const body = encodeURIComponent(
+    'Name: ' + fname + ' ' + lname + '\n' +
+    'Email: ' + email + '\n' +
+    'Phone: ' + (phone || 'Not provided') + '\n' +
+    'Service: ' + service + '\n\n' +
+    'Message:\n' + message
+  );
+
+  window.location.href = 'mailto:jcwoolsey09@gmail.com?subject=' + subject + '&body=' + body;
+
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+</script>
+</body>
+</html>
